@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart To-Do List | Never Lose Your Tasks</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background -->
+    <div class="background-animation">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-tasks"></i>
+                <h1>Smart<span>Todo</span></h1>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="total-tasks">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="pending-tasks">0</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="completed-tasks">0</span>
+                    <span class="stat-label">Done</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Add Task Section -->
+        <div class="add-task-section">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="What needs to be done?">
+                <button id="addTaskBtn">
+                    <i class="fas fa-plus"></i> Add Task
+                </button>
+            </div>
+            <div class="priority-selector">
+                <span>Priority:</span>
+                <div class="priority-options">
+                    <button class="priority-btn active" data-priority="low">Low</button>
+                    <button class="priority-btn" data-priority="medium">Medium</button>
+                    <button class="priority-btn" data-priority="high">High</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="filter-controls">
+            <button class="filter-btn active" data-filter="all">All Tasks</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+            <button class="filter-btn" data-filter="high">High Priority</button>
+        </div>
+
+        <!-- Tasks Container -->
+        <div class="tasks-container">
+            <div class="tasks-header">
+                <h2><i class="fas fa-list-check"></i> Your Tasks</h2>
+                <div class="tasks-actions">
+                    <button id="clearCompleted" class="action-btn">
+                        <i class="fas fa-trash-can"></i> Clear Completed
+                    </button>
+                    <button id="deleteAll" class="action-btn danger">
+                        <i class="fas fa-trash"></i> Delete All
+                    </button>
+                </div>
+            </div>
+
+            <div class="tasks-list" id="tasksList">
+                <!-- Tasks will appear here -->
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>No tasks yet</h3>
+                    <p>Add your first task above to get started!</p>
+                </div>
+            </div>
+
+            <!-- Task Summary -->
+            <div class="task-summary">
+                <div class="summary-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Created: <strong id="created-date">Today</strong></span>
+                </div>
+                <div class="summary-item">
+                    <i class="fas fa-database"></i>
+                    <span>Storage: <strong id="storage-status">Local</strong></span>
+                </div>
+                <button id="exportBtn" class="export-btn">
+                    <i class="fas fa-download"></i> Export Tasks
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button class="quick-btn" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="quick-btn" id="sortTasks">
+                <i class="fas fa-sort-alpha-down"></i>
+            </button>
+            <button class="quick-btn" id="showHelp">
+                <i class="fas fa-question"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span class="toast-message">Task saved successfully!</span>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-circle-info"></i> How to Use</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tip">
+                    <i class="fas fa-keyboard"></i>
+                    <div>
+                        <h4>Quick Add</h4>
+                        <p>Press <kbd>Enter</kbd> to add a task</p>
+                    </div>
+                </div>
+                <div class="tip">
+                    <i class="fas fa-floppy-disk"></i>
+                    <div>
+                        <h4>Auto Save</h4>
+                        <p>All tasks are saved automatically in your browser</p>
+                    </div>
+                </div>
+                <div class="tip">
+                    <i class="fas fa-trash-arrow-up"></i>
+                    <div>
+                        <h4>Clear Tasks</h4>
+                        <p>Right-click on a task to delete it instantly</p>
+                    </div>
+                </div>
+                <div class="tip">
+                    <i class="fas fa-palette"></i>
+                    <div>
+                        <h4>Themes</h4>
+                        <p>Toggle dark/light mode with the moon button</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
